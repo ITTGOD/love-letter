@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คิดถึงแฟนนจางงงงง ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ff9a9e, #b3686b, #1a0f14);
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* หัวใจลอย */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+/* ซองจดหมาย */
+.envelope {
+    position: relative;
+    width: 200px;
+    height: 140px;
+    margin: auto;
+    background: linear-gradient(135deg, #fff, #ffe3ea);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    transition: transform 0.4s;
+}
+.envelope:hover {
+    transform: scale(1.06);
+}
+
+/* ฝาซอง */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 70px solid #ff4d6d;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.text-click {
+    margin-top: 14px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+    50% { transform: scale(1.08); }
+}
+
+/* การ์ด */
+.card {
+    display: none;
+    margin: 24px auto;
+    width: 92vw;
+    max-width: 420px;
+    background: linear-gradient(180deg, #fff, #ffe6ee);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: openCard 0.8s ease forwards;
+}
+@keyframes openCard {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-content img {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.message {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+}
+.message h2 {
+    text-align: center;
+    color: #ff1f5a;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- หัวใจ -->
+<div class="heart" style="left:10%">❤️</div>
+<div class="heart" style="left:30%; animation-delay:1s">💖</div>
+<div class="heart" style="left:50%; animation-delay:2s">💕</div>
+<div class="heart" style="left:70%; animation-delay:3s">💗</div>
+<div class="heart" style="left:90%; animation-delay:4s">💘</div>
+
+<div class="container">
+
+    <div class="envelope" onclick="openLetter()"></div>
+    <div class="text-click">กดซองจิิิิิิบิบบี๋ 💌</div>
+
+    <div class="card" id="loveCard">
+        <div class="card-content">
+
+            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793351648510115/IMG_20260130_122935.jpg?ex=698c968d&is=698b450d&hm=c3e558054fb8b264d984cb638e67bff786a936c615864ad64a99ffa40248ffef&">
+            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793961680666667/IMG_0660.png?ex=698c971e&is=698b459e&hm=d698a04fa9a2bf2740497cae4c2ec46cbcc7220bda184d165252bbc0165c2fc1&">
+            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793974410248359/IMG_0659.png?ex=698c9721&is=698b45a1&hm=cd3a943c3d1499bff46e4378a9a2f919741727f11648c2b2460da9b29b268e31&">
+            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793991573209118/IMG_0658.png?ex=698c9725&is=698b45a5&hm=07a1942488ae7e78d8d1b55ab28f8c85b1ae68ffea992e9727c8f77e1e499c20&">
+
+            <div class="message">
+                <h2>สุขสันต์วันวาเลนไทน์นะแฟนนนน ❤️</h2>
+                <p>
+                    สุขสันต์วันวาเลนไทน์นะแฟนนนน เราเป็นแฟนกันมา2เดือนแล้ววว ไววม้ากกเค้าน่าจะจีบแฟนตั้งแต่ม.4นะะ 4364535555
+                    บิบี๋ทำให้เค้าสดใสขึ้นมากกเยยนะะ บิบี๋รู้ม้ายยเวลาาเค้าหมดไฟหรือเหนื่อยจากรร.มา บิบบี๋จะเป้นทั้งกำลังใจ
+                    และเซฟโซนเค้าเลยะคะ เค้าอยากพาแฟนไปเท่ววทุกที่เลยยย พาไปกินของอร่อยยยเค้าอย่าพาแฟนไปที่เชียงใหม่มั่กกกเค้าจะพาแฟนไป
+                    ร้านน้าเค้าาา ถ้าอยุ่คนละที่เค้าคิดถึงแย่แน่เลยย🫠🫠 แฟนเป้นคนที่อบอุ่นม้าก ม้ากที่่สุดที่เค้าเคยเจอเลย แฟนทำให้เค้ามีความสุขข
+                    มีเอนเนอจี้ทุ้กกวันนน จากคนไม่เอาถ่านกลับกลายเป้นคนเริ่มเอาการเอางาน3453543555 เค้าอยากอยุ่กับแฟนนไปจนโตเยยนะะ
+                    2 เดือนที่ผ่าานมามันเร้วจิงๆนะะ แต่สำหรับเค้ามันเป้น2เดือนที่เค้ามีความสุขที่สุดเลยนะคะบิบี๋ เค้าร้ากกแฟนนนนที่สุดในโล้กกเล้ย้ยยย
+                    เค้าจะดูแลแฟนเค้าให้ดีที่สุดเลยนะคะ ไม่ว่าจะเกิดอะไรขึ้นเค้าจะอยู่ข้างๆแฟนนตลอดดปัยยยยย อยากจะอยู่กับบิบี๋ไปจนโตตต
+                    เค้าก้จะพาบิบบี๋เท่ว่วววว อยากใช้ชีวิตอยุ่กับแฟนนน อยู่กับเค้าไปนานๆเลยนะคะบิบบี๋🫶🫶🫶
+                </p>
+                <p><strong> เค้ารักแฟนนมากขึ้นทุกวันเลยย อยู่กับเค้าไปนานๆเลยนะคะบิบบี๋ 🫶 </strong></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById('loveCard').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
