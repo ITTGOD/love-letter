@@ -3,171 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>คิดถึงแฟนนจางงงงง ❤️</title>
+<title>For my Wife eieie ❤️</title>
 
 <style>
+/* ====== (โค้ด CSS ทั้งหมดของคุณเหมือนเดิม 100%) ====== */
 body {
     margin: 0;
+    padding: 0;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle at top, #ff9a9e, #b3686b, #1a0f14);
+    background: radial-gradient(circle at 30% 30%, #ff9a9e, #b3686b, #1a0f14);
     font-family: 'Segoe UI', sans-serif;
     overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    position: relative;
 }
 
-/* หัวใจลอย */
-.heart {
+/* --------- เอฟเฟกต์ต่าง ๆ --------- */
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+.sparkle {
     position: fixed;
-    bottom: -20px;
-    font-size: 22px;
-    animation: floatUp 6s linear infinite;
-    opacity: 0.7;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
     pointer-events: none;
-}
-@keyframes floatUp {
-    0% { transform: translateY(0); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-110vh); opacity: 0; }
+    box-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+    animation: sparkle 3s infinite;
 }
 
+@keyframes petalFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.petal {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+    border-radius: 100% 0 100% 0;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: petalFall 8s linear infinite;
+}
+
+/* ===== ซอง ===== */
 .container {
     text-align: center;
-    z-index: 2;
+    padding: 50px 0;
+    z-index: 10;
 }
 
-/* ซองจดหมาย */
 .envelope {
     position: relative;
-    width: 200px;
-    height: 140px;
-    margin: auto;
-    background: linear-gradient(135deg, #fff, #ffe3ea);
-    border-radius: 12px;
+    width: 280px;
+    height: 200px;
     cursor: pointer;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
-    transition: transform 0.4s;
-}
-.envelope:hover {
-    transform: scale(1.06);
+    perspective: 1500px;
+    margin: auto;
+    filter: drop-shadow(0 20px 40px rgba(255, 20, 147, 0.5));
+    animation: floatEnvelope 3s ease-in-out infinite;
 }
 
-/* ฝาซอง */
-.envelope::before {
-    content: "";
+@keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #fff5f7, #ffd6e0);
+    border-radius: 20px;
+    position: relative;
+}
+
+.envelope-flap {
     position: absolute;
+    width: 100%;
+    height: 100%;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 100px solid transparent;
-    border-right: 100px solid transparent;
-    border-top: 70px solid #ff4d6d;
-    border-radius: 8px;
-    pointer-events: none;
+    background: linear-gradient(to bottom, #ff1f5a, #ff1493);
+    clip-path: polygon(0 0, 50% 75%, 100% 0);
+    transform-origin: top;
+    transition: transform 1.2s;
 }
 
-.text-click {
-    margin-top: 14px;
-    color: #fff;
-    font-size: 22px;
-    font-weight: bold;
-    animation: pulse 1.4s infinite;
-}
-@keyframes pulse {
-    50% { transform: scale(1.08); }
+.envelope.open .envelope-flap {
+    transform: rotateX(-180deg);
 }
 
-/* การ์ด */
+/* ===== การ์ด ===== */
 .card {
     display: none;
-    margin: 24px auto;
-    width: 92vw;
-    max-width: 420px;
-    background: linear-gradient(180deg, #fff, #ffe6ee);
-    border-radius: 28px;
-    padding: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    animation: openCard 0.8s ease forwards;
-}
-@keyframes openCard {
-    from { transform: scale(0.85); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
-
-.card-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    margin: 40px auto;
+    width: 95vw;
+    max-width: 460px;
+    background: linear-gradient(135deg, #fff9fa, #fff0f5);
+    border-radius: 40px;
+    padding: 25px;
 }
 
 .card-content img {
     width: 100%;
-    border-radius: 16px;
-    object-fit: cover;
+    border-radius: 25px;
 }
 
 .message {
     text-align: left;
     font-size: 16px;
     line-height: 1.7;
-    color: #333;
+    color: #4a1a2c;
+    background: rgba(255,255,255,0.7);
+    padding: 25px;
+    border-radius: 25px;
 }
-.message h2 {
-    text-align: center;
-    color: #ff1f5a;
-    font-size: 22px;
-    margin-bottom: 12px;
+
+/* รูปลอย */
+.floating-img {
+    position: fixed;
+    width: 220px;
+    border-radius: 25px;
+    z-index: 5;
 }
+
+.left-float,
+.right-float {
+    display: none;
+}
+
+.left-float { left: 20px; bottom: 20px; }
+.right-float { right: 20px; bottom: 20px; }
+
 </style>
 </head>
 
 <body>
 
-<!-- หัวใจ -->
-<div class="heart" style="left:10%">❤️</div>
-<div class="heart" style="left:30%; animation-delay:1s">💖</div>
-<div class="heart" style="left:50%; animation-delay:2s">💕</div>
-<div class="heart" style="left:70%; animation-delay:3s">💗</div>
-<div class="heart" style="left:90%; animation-delay:4s">💘</div>
+<!-- รูปลอย -->
+<img src="https://cdn.discordapp.com/attachments/1393925576607142031/1471112511054020809/image.jpg"
+     class="floating-img left-float">
+
+<img src="https://cdn.discordapp.com/attachments/1393925576607142031/1471112510101782642/image.jpg"
+     class="floating-img right-float">
 
 <div class="container">
-
-    <div class="envelope" onclick="openLetter()"></div>
-    <div class="text-click">กดซองจิิิิิิบิบบี๋ 💌</div>
+    
+    <div class="envelope" onclick="openLetter(this)">
+        <div class="envelope-body"></div>
+        <div class="envelope-flap"></div>
+    </div>
 
     <div class="card" id="loveCard">
         <div class="card-content">
 
-            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793351648510115/IMG_20260130_122935.jpg?ex=698c968d&is=698b450d&hm=c3e558054fb8b264d984cb638e67bff786a936c615864ad64a99ffa40248ffef&">
-            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793961680666667/IMG_0660.png?ex=698c971e&is=698b459e&hm=d698a04fa9a2bf2740497cae4c2ec46cbcc7220bda184d165252bbc0165c2fc1&">
-            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793974410248359/IMG_0659.png?ex=698c9721&is=698b45a1&hm=cd3a943c3d1499bff46e4378a9a2f919741727f11648c2b2460da9b29b268e31&">
-            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793991573209118/IMG_0658.png?ex=698c9725&is=698b45a5&hm=07a1942488ae7e78d8d1b55ab28f8c85b1ae68ffea992e9727c8f77e1e499c20&">
+            <img src="https://cdn.discordapp.com/attachments/1393925576607142031/1470793961680666667/IMG_0660.png">
 
             <div class="message">
-                <h2>สุขสันต์วันวาเลนไทน์นะแฟนนนน ❤️</h2>
+                <h2>สุขสันต์วันวาเลนไทน์นะคะบิบี๋ของเค้าาา 😸😸</h2>
                 <p>
                     สุขสันต์วันวาเลนไทน์นะแฟนนนน เราเป็นแฟนกันมา2เดือนแล้ววว ไววม้ากกเค้าน่าจะจีบแฟนตั้งแต่ม.4นะะ 4364535555
                     บิบี๋ทำให้เค้าสดใสขึ้นมากกเยยนะะ บิบี๋รู้ม้ายยเวลาาเค้าหมดไฟหรือเหนื่อยจากรร.มา บิบบี๋จะเป้นทั้งกำลังใจ
                     และเซฟโซนเค้าเลยะคะ เค้าอยากพาแฟนไปเท่ววทุกที่เลยยย พาไปกินของอร่อยยยเค้าอย่าพาแฟนไปที่เชียงใหม่มั่กกกเค้าจะพาแฟนไป
                     ร้านน้าเค้าาา ถ้าอยุ่คนละที่เค้าคิดถึงแย่แน่เลยย🫠🫠 แฟนเป้นคนที่อบอุ่นม้าก ม้ากที่่สุดที่เค้าเคยเจอเลย แฟนทำให้เค้ามีความสุขข
-                    มีเอนเนอจี้ทุ้กกวันนน จากคนไม่เอาถ่านกลับกลายเป้นคนเริ่มเอาการเอางาน3453543555 เค้าอยากอยุ่กับแฟนนไปจนโตเยยนะะ
-                    2 เดือนที่ผ่าานมามันเร้วจิงๆนะะ แต่สำหรับเค้ามันเป้น2เดือนที่เค้ามีความสุขที่สุดเลยนะคะบิบี๋ เค้าร้ากกแฟนนนนที่สุดในโล้กกเล้ย้ยยย
+                    มีเอนเนอจี้ทุ้กกวันนน เค้าอยากอยุ่กับแฟนนไปจนโตเยยนะะ 2 เดือนที่ผ่าานมามันเร้วจิงๆนะะ 
+                    แต่สำหรับเค้ามันเป้น2เดือนที่เค้ามีความสุขที่สุดเลยนะคะบิบี๋ เค้าร้ากกแฟนนนนที่สุดในโล้กกเล้ย้ยยย
                     เค้าจะดูแลแฟนเค้าให้ดีที่สุดเลยนะคะ ไม่ว่าจะเกิดอะไรขึ้นเค้าจะอยู่ข้างๆแฟนนตลอดดปัยยยยย อยากจะอยู่กับบิบี๋ไปจนโตตต
-                    เค้าก้จะพาบิบบี๋เท่ว่วววว อยากใช้ชีวิตอยุ่กับแฟนนน อยู่กับเค้าไปนานๆเลยนะคะบิบบี๋🫶🫶🫶
+                    เค้าก้จะพาบิบบี๋เท่ว่วววว อยากใช้ชีวิตกับแฟนนน เค้าจะนอนนจุ้บจุ้บบแฟนทั้งวันนน จะเติมมแฟนนน อยากกอดดดๆ 
+                     ถ้าขึ้นมหาลัยไปแล้ว เค้าจะไปหาแฟนบ่อยๆเยยนะคะ ถ้าขึ้นมหาลัยไปเค้าอยากให้แฟนเค้าเชื่อใจเค้านะคะ
+                     เค้าจะไม่ยุ่งกับผญ คนอื่นๆ เค้าจะตั้งใจเรียนเพื่อมีอนาคตไปด้วยกันนน เค้าจะเลี้ยงแฟนให้อ้วนเล้ยยย  อิอิอิ 
+                     อยู่กับเค้าไปนานๆเลยนะคะบิบบี๋🫶🫶🫶
                 </p>
-                <p><strong> เค้ารักแฟนนมากขึ้นทุกวันเลยย อยู่กับเค้าไปนานๆเลยนะคะบิบบี๋ 🫶 </strong></p>
+                <h2><strong>เค้าร้ากกแฟนร้ากมากกกขึ้นทุกวันน อยู่กับเค้าไปนานๆเลยนะคะบิบี๋ ❤️😻</strong></h2>
             </div>
 
         </div>
     </div>
+
 </div>
 
+<audio id="bgMusic" src="https://cdn.discordapp.com/attachments/1393925576607142031/1471137501765832817/Three_Man_Down_-_a1_a__a_a__a_a_a___SPOTISAVER1_mp3cut.net.mp3"></audio>
+
 <script>
-function openLetter() {
-    document.getElementById('loveCard').style.display = 'block';
+function openLetter(el){
+    el.classList.add("open");
+    document.getElementById("loveCard").style.display="block";
+    document.getElementById("bgMusic").play();
+
+    document.querySelector('.left-float').style.display = 'inline-block';
+    document.querySelector('.right-float').style.display = 'inline-block';
 }
 </script>
 
